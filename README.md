@@ -1,8 +1,11 @@
 # asdf-homebrew-php
 
+[![Build (main)](https://github.com/naviapps/asdf-homebrew-php/actions/workflows/build.yml/badge.svg?branch=main&event=push)](https://github.com/naviapps/asdf-homebrew-php/actions/workflows/build.yml)
+[![Build (weekly)](https://github.com/naviapps/asdf-homebrew-php/actions/workflows/build.yml/badge.svg?branch=main&event=schedule)](https://github.com/naviapps/asdf-homebrew-php/actions/workflows/build.yml)
+
 ## About this plugin
 
-This plugin provides version switching for the official Homebrew PHP builds on macOS. It is designed for environments where Homebrew PHP is already the standard and a source-build backend would add unnecessary complexity or instability, and acts as a Homebrew-based PHP plugin for **asdf** and **mise**.
+This plugin provides version switching for the official Homebrew PHP builds on macOS. It is designed for environments where Homebrew PHP is already the standard, and where a source-build backend would add unnecessary complexity or instability. It acts as a Homebrew-based PHP plugin for **asdf** and **mise**.
 
 This plugin installs PHP using the official `shivammathur/homebrew-php` tap, and exposes the `php` and `composer` binaries via asdf/mise.
 
@@ -32,7 +35,7 @@ asdf install homebrew-php latest
 asdf install homebrew-php 8.4
 ```
 
-Activate:
+Activate and verify:
 
 ```bash
 asdf global homebrew-php latest
@@ -55,6 +58,13 @@ mise use --global homebrew-php@latest
 php -v
 ```
 
+Verify:
+
+```bash
+php -v
+composer -V
+```
+
 > Note: Even though the tool name is `homebrew-php`, the command is always `php`.
 
 ---
@@ -70,6 +80,8 @@ asdf list-all homebrew-php
 # or
 mise list-remote homebrew-php
 ```
+
+Note: The version you specify maps directly to the corresponding Homebrew formula.
 
 ---
 
@@ -101,6 +113,6 @@ Global composer vendor binaries also work automatically because `.composer/vendo
 
 Source‑build PHP plugins for asdf may behave less predictably on macOS because they rely on system libraries that Homebrew updates frequently. This can occasionally cause build failures, especially on newer macOS versions or Apple Silicon.
 
-This plugin uses Homebrew to install PHP, which offers a more consistent and lower-maintenance experience on macOS.
+By relying on Homebrew’s prebuilt PHP packages, this plugin offers a more consistent and lower-maintenance experience on macOS.
 
 If you encounter issues related to Homebrew PHP versions or installation behavior, please open an issue in this repository.
