@@ -71,7 +71,7 @@ composer -V
 
 ## How versions work
 
-* `latest` → resolves to Homebrew’s current `php` alias (e.g. `8.4`)
+* `latest` → resolves to Homebrew’s current `php` alias (e.g. `8.5`)
 * Specific versions correspond to Homebrew formulae (e.g. use `8.3`, `8.4`, … for `php@8.3`, `php@8.4`, …)
 * Run:
 
